@@ -5,8 +5,8 @@ import syedPortrait from '../assets/syed-hero.webp';
 
 const HERO_STATS = [
   { value: '3+', label: 'Years Experience' },
-  { value: '5', label: 'Platforms Mastered' },
-  { value: '15+', label: 'Projects Delivered' },
+  { value: '4', label: 'Live Demo Builds' },
+  { value: '3', label: 'Core Platforms' },
 ];
 
 export const Hero: React.FC = () => {
@@ -33,22 +33,22 @@ export const Hero: React.FC = () => {
               {/* Eyebrow label */}
               <div className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-mono text-black/70 dark:text-neutral-300 mb-4 sm:mb-5 flex items-center gap-2 font-semibold">
                 <span className="w-2 h-2 rounded-full bg-black dark:bg-[#E0FF00]" />
-                CMS Developer &amp; Specialist
+                CMS Developer — WordPress · Shopify · Wix Studio
               </div>
 
               {/* Bold headline formatted strictly across three lines without cutting off on mobile */}
               <h1 className="font-syne text-[24px] min-[360px]:text-[26px] min-[400px]:text-[28px] sm:text-[42px] md:text-[52px] lg:text-[60px] font-extrabold uppercase leading-[0.95] tracking-tight text-[#0A0A0A] dark:text-white">
-                <span className="block">MULTI-</span>
-                <span className="block">PLATFORM</span>
+                <span className="block">FAST, EASY-</span>
+                <span className="block">TO-MANAGE</span>
                 <span className="block mt-1 sm:mt-1.5 outline-text hover:text-[#0A0A0A] dark:hover:text-white transition-colors duration-300 whitespace-nowrap">
-                  CMS EXPERT.
+                  WEBSITES.
                 </span>
               </h1>
             </div>
 
             {/* One supporting sentence */}
             <p className="text-base sm:text-lg text-black/75 dark:text-white/75 font-normal leading-relaxed max-w-lg font-sans">
-              Specializing in custom web builds, theme development, and performance-focused implementations across WordPress, Shopify, Wix Studio, Webflow, and Squarespace.
+              I build WordPress, Shopify, and Wix Studio websites — from Figma design to a live, responsive site you can manage yourself. Webflow, Squarespace, and design work are available through trusted collaborators, managed by me.
             </p>
 
             {/* Two CTA buttons: 2 rows on mobile, side-by-side on desktop */}

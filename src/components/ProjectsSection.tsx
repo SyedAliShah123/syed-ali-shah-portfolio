@@ -11,11 +11,10 @@ const ProjectModal = React.lazy(() =>
 const CATEGORIES: { id: PlatformCategory; label: string }[] = [
   { id: 'all', label: 'ALL' },
   { id: 'wordpress', label: 'WORDPRESS' },
+  { id: 'woocommerce', label: 'WOOCOMMERCE' },
+  { id: 'lms', label: 'TUTOR LMS' },
   { id: 'shopify', label: 'SHOPIFY' },
-  { id: 'wix-studio', label: 'WIX STUDIO' },
-  { id: 'wix', label: 'WIX' },
-  { id: 'webflow', label: 'WEBFLOW' },
-  { id: 'squarespace', label: 'SQUARESPACE' },
+  { id: 'portfolio', label: 'PORTFOLIO' },
 ];
 
 export const ProjectsSection: React.FC = () => {
@@ -53,14 +52,14 @@ export const ProjectsSection: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <div className="text-[11px] font-mono tracking-[0.25em] text-neutral-700 dark:text-neutral-300 uppercase font-semibold mb-2">
-                Sample Builds &amp; Practice Projects
+                Live Demo Builds — Click to Verify
               </div>
               <h2 className="font-syne text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-[#0A0A0A] dark:text-white leading-[0.95]">
                 FEATURED BUILDS.
               </h2>
             </div>
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 max-w-md font-sans pb-1">
-              Honest, verifiable concept builds and practice projects demonstrating custom code, schema structuring, and theme customization.
+              Four self-initiated demo builds with fictional brands, fully owned by me and live on this site. Open any demo and click through the real thing — no stock screenshots, no borrowed client work.
             </p>
           </div>
 
@@ -113,7 +112,7 @@ export const ProjectsSection: React.FC = () => {
                   height={375}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 grayscale group-hover:grayscale-0 opacity-90 group-hover:opacity-100"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4 pointer-events-none">
@@ -198,7 +197,7 @@ export const ProjectsSection: React.FC = () => {
         {filteredProjects.length === 0 && (
           <div className="p-12 text-center rounded-3xl border border-dashed border-black/20 dark:border-white/20 space-y-3">
             <Layers className="w-8 h-8 text-neutral-500 mx-auto" />
-            <div className="font-syne text-lg font-bold">No sample builds found in this category</div>
+            <div className="font-syne text-lg font-bold">No demo builds found in this category</div>
             <button
               onClick={() => setActiveCategory('all')}
               className="text-xs font-mono font-bold text-black dark:text-[#E0FF00] underline"

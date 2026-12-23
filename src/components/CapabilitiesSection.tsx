@@ -70,7 +70,7 @@ export const CapabilitiesSection: React.FC = () => {
               </div>
               <div className="flex items-center gap-2 text-xs font-mono text-neutral-800 dark:text-neutral-200">
                 <CheckCircle2 className="w-3.5 h-3.5 text-black dark:text-[#E0FF00] shrink-0" />
-                <span>No proprietary builder lock-in</span>
+                <span>Extended services via trusted collaborators</span>
               </div>
               <div className="flex items-center gap-2 text-xs font-mono text-neutral-800 dark:text-neutral-200">
                 <CheckCircle2 className="w-3.5 h-3.5 text-black dark:text-[#E0FF00] shrink-0" />
@@ -92,7 +92,7 @@ export const CapabilitiesSection: React.FC = () => {
           {/* Right: Platform Capabilities Interactive Stack */}
           <div className="lg:col-span-8 space-y-3">
             <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-neutral-700 dark:text-neutral-300 font-semibold mb-2">
-              Supported Platforms &amp; CMS Specializations
+              Core Platforms &amp; Extended Services
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

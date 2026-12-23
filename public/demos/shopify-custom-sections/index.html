@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verdana Skin — a self-initiated Shopify custom sections demo by Syed Ali Shah. Merchant-editable sections, quick add, cart drawer and a theme editor simulator.">
+  <title>Verdana Skin — Shopify Custom Sections Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#storefront">Skip to storefront demo</a>
+
+  <div class="demo-shell">
+    <!-- ============ THEME EDITOR SIMULATOR ============ -->
+    <aside class="editor" aria-label="Theme editor simulator">
+      <div class="editor-head">
+        <div>
+          <p class="editor-kicker">Shopify · Dawn · Custom sections</p>
+          <h2 class="editor-title">Theme editor <span>simulator</span></h2>
+        </div>
+        <button class="editor-toggle" id="editorToggle" type="button" aria-expanded="true" aria-controls="editorBody">
+          <span class="editor-toggle-label">Hide</span>
+        </button>
+      </div>
+      <p class="editor-intro">
+        This panel mimics what a merchant sees in Shopify’s theme editor.
+        Change a setting and the storefront updates live — no code, no developer ticket.
+        Every control below maps to a real <code>{% schema %}</code> setting in the
+        <code>sections/</code> Liquid files included with this demo.
+      </p>
+
+      <div class="editor-body" id="editorBody">
+        <fieldset class="editor-group">
+          <legend>Announcement bar</legend>
+          <label class="field">
+            <span>Announcement text</span>
+            <input type="text" id="ctlAnnouncement" maxlength="80"
+                   value="Free carbon-neutral shipping on orders over $75">
+          </label>
+          <label class="switch-row">
+            <span>Show announcement bar</span>
+            <input type="checkbox" id="ctlShowAnnouncement" checked>
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </fieldset>
+
+        <fieldset class="editor-group">
+          <legend>Hero section</legend>
+          <label class="field">
+            <span>Heading</span>
+            <input type="text" id="ctlHeroHeading" maxlength="70"
+                   value="Skin that feels like a deep breath.">
+          </label>
+          <label class="field">
+            <span>Button label</span>
+            <input type="text" id="ctlHeroButton" maxlength="32" value="Shop the ritual">
+          </label>
+          <div class="field">
+            <span id="swatchLabel">Hero background</span>
+            <div class="swatches" role="group" aria-labelledby="swatchLabel">
+              <button type="button" class="swatch is-active" data-hero-bg="#dce5d8" data-hero-ink="#1e3a2f" aria-pressed="true" aria-label="Sage background">
+                <span style="background:#dce5d8"></span>Sage
+              </button>
+              <button type="button" class="swatch" data-hero-bg="#f3e9dc" data-hero-ink="#3a2a1e" aria-pressed="false" aria-label="Sand background">
+                <span style="background:#f3e9dc"></span>Sand
+              </button>
+              <button type="button" class="swatch" data-hero-bg="#e8cdbd" data-hero-ink="#472b1d" aria-pressed="false" aria-label="Clay background">
+                <span style="background:#e8cdbd"></span>Clay
+              </button>
+              <button type="button" class="swatch" data-hero-bg="#1e3a2f" data-hero-ink="#f4efe4" aria-pressed="false" aria-label="Forest background">
+                <span style="background:#1e3a2f"></span>Forest
+              </button>
+            </div>
+          </div>
+          <label class="switch-row">
+            <span>Center hero text</span>
+            <input type="checkbox" id="ctlHeroCenter">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </fieldset>
+
+        <fieldset class="editor-group">
+          <legend>Sections &amp; layout</legend>
+          <label class="field">
+            <span>Section spacing <output id="spacingOut" for="ctlSpacing">72px</output></span>
+            <input type="range" id="ctlSpacing" min="40" max="120" step="4" value="72">
+          </label>
+          <label class="field">
+            <span>Products per row</span>
+            <select id="ctlColumns">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+            </select>
+          </label>
+          <label class="switch-row">
+            <span>Show FAQ section</span>
+            <input type="checkbox" id="ctlShowFaq" checked>
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="switch-row">
+            <span>Show newsletter section</span>
+            <input type="checkbox" id="ctlShowNewsletter" checked>
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="editor-reset" id="editorReset">Reset to theme defaults</button>
+        <p class="editor-note">
+          In a real store these settings are saved per-section in
+          <code>templates/index.json</code> and edited in
+          <strong>Online Store → Themes → Customize</strong>.
+        </p>
+      </div>
+    </aside>
+
+    <!-- ============ STOREFRONT ============ -->
+    <main class="storefront" id="storefront" tabindex="-1">
+      <div class="announcement" id="announcementBar">
+        <p id="announcementText">Free carbon-neutral shipping on orders over $75</p>
+      </div>
+
+      <header class="site-header">
+        <a class="logo" href="#top" aria-label="Verdana Skin home">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="15" fill="#1e3a2f"/>
+            <path d="M16 24c-4.5-3.2-6.5-6.8-6.5-11.5C13.6 12.7 15.4 9.6 16 6c.6 3.6 2.4 6.7 6.5 6.5C22.5 17.2 20.5 20.8 16 24Z" fill="#dce5d8"/>
+          </svg>
+          <span>Verdana<em>Skin</em></span>
+        </a>
+        <nav class="site-nav" aria-label="Store">
+          <a href="#shop">Shop</a>
+          <a href="#ritual">The Ritual</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <button class="cart-button" id="cartOpen" type="button" aria-haspopup="dialog">
+          Cart
+          <span class="cart-count" id="cartCount" aria-label="0 items in cart">0</span>
+        </button>
+      </header>
+
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <p class="eyebrow">Botanical skincare · Small-batch</p>
+          <h1 id="heroHeading">Skin that feels like a deep breath.</h1>
+          <p class="hero-sub">
+            Four considered formulas, made with cold-pressed botanicals and nothing
+            your skin has to recover from. Build a ritual in under five minutes a day.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop" id="heroButton">Shop the ritual</a>
+            <a class="btn btn-ghost" href="#ritual">How it works</a>
+          </div>
+          <ul class="hero-points">
+            <li>Fragrance-free options</li>
+            <li>Recyclable glass packaging</li>
+            <li>Cruelty-free, always</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 420" role="presentation" focusable="false">
+            <circle cx="210" cy="205" r="168" fill="#f4efe4"/>
+            <circle cx="210" cy="205" r="168" fill="none" stroke="#1e3a2f" stroke-opacity=".18" stroke-width="1.5"/>
+            <!-- tall pump bottle -->
+            <rect x="118" y="150" width="74" height="196" rx="14" fill="#1e3a2f"/>
+            <rect x="140" y="118" width="30" height="36" rx="5" fill="#12261e"/>
+            <rect x="140" y="104" width="52" height="14" rx="7" fill="#12261e"/>
+            <rect x="132" y="196" width="46" height="86" rx="6" fill="#f4efe4"/>
+            <rect x="140" y="210" width="30" height="6" rx="3" fill="#1e3a2f"/>
+            <rect x="144" y="226" width="22" height="4" rx="2" fill="#9db29a"/>
+            <rect x="144" y="238" width="22" height="4" rx="2" fill="#9db29a"/>
+            <circle cx="155" cy="264" r="8" fill="#c96f4a"/>
+            <!-- dropper bottle -->
+            <rect x="222" y="196" width="62" height="150" rx="12" fill="#c96f4a"/>
+            <rect x="240" y="158" width="26" height="42" rx="5" fill="#472b1d"/>
+            <circle cx="253" cy="146" r="13" fill="#472b1d"/>
+            <rect x="234" y="238" width="38" height="70" rx="6" fill="#fbf7ee"/>
+            <rect x="241" y="250" width="24" height="6" rx="3" fill="#472b1d"/>
+            <rect x="245" y="264" width="16" height="4" rx="2" fill="#d8a583"/>
+            <rect x="245" y="275" width="16" height="4" rx="2" fill="#d8a583"/>
+            <!-- jar -->
+            <rect x="298" y="282" width="82" height="64" rx="12" fill="#fbf7ee" stroke="#1e3a2f" stroke-opacity=".2"/>
+            <rect x="292" y="262" width="94" height="24" rx="9" fill="#9db29a"/>
+            <circle cx="339" cy="314" r="11" fill="#1e3a2f"/>
+            <path d="M339 322c-5-3.6-7-7.4-7-12 4.4.2 6.3-2.8 7-6.6.7 3.8 2.6 6.8 7 6.6 0 4.6-2 8.4-7 12Z" fill="#dce5d8"/>
+            <!-- leaves -->
+            <path d="M96 330c-16-4-26-16-28-34 17 1 29 11 34 27-2 4-4 6-6 7Z" fill="#7d9b76"/>
+            <path d="M330 120c14-9 30-8 44 2-9 14-24 20-40 16-3-6-4-12-4-18Z" fill="#7d9b76"/>
+            <circle cx="92" cy="150" r="7" fill="#c96f4a"/>
+            <circle cx="352" cy="196" r="5" fill="#1e3a2f"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Benefits strip -->
+      <section class="benefits" aria-label="Store benefits">
+        <ul>
+          <li><strong>Free shipping</strong><span>On orders over $75</span></li>
+          <li><strong>60-day returns</strong><span>Even opened, even empty</span></li>
+          <li><strong>Refill program</strong><span>Keep the glass, save 15%</span></li>
+          <li><strong>Carbon-neutral</strong><span>Every delivery, offset twice</span></li>
+        </ul>
+      </section>
+
+      <!-- Featured collection -->
+      <section class="section collection" id="shop" aria-labelledby="collectionHeading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Featured collection</p>
+            <h2 id="collectionHeading">The core four</h2>
+          </div>
+          <p class="section-lede">
+            Everything you need, nothing you don’t. Each product is a custom
+            section block — the merchant picks the collection, the theme does the rest.
+          </p>
+        </div>
+
+        <ul class="product-grid" id="productGrid">
+          <li class="product-card" data-product="cleanser">
+            <div class="product-media media-sage">
+              <span class="badge">Bestseller</span>
+              <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <rect x="72" y="58" width="56" height="112" rx="11" fill="#1e3a2f"/>
+                <rect x="88" y="34" width="24" height="28" rx="4" fill="#12261e"/>
+                <rect x="88" y="24" width="40" height="11" rx="5" fill="#12261e"/>
+                <rect x="82" y="92" width="36" height="54" rx="5" fill="#f4efe4"/>
+                <rect x="88" y="102" width="24" height="5" rx="2" fill="#1e3a2f"/>
+                <rect x="91" y="114" width="18" height="4" rx="2" fill="#9db29a"/>
+                <circle cx="100" cy="134" r="6" fill="#c96f4a"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Gentle Milk Cleanser</h3>
+              <p class="product-note">Oat + chamomile · All skin types</p>
+              <p class="price">From $34</p>
+              <button class="btn btn-quick" type="button" data-quick-add="cleanser">Quick add</button>
+            </div>
+          </li>
+
+          <li class="product-card" data-product="serum">
+            <div class="product-media media-clay">
+              <span class="badge badge-clay">New</span>
+              <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <rect x="70" y="78" width="60" height="92" rx="11" fill="#c96f4a"/>
+                <rect x="87" y="44" width="26" height="38" rx="5" fill="#472b1d"/>
+                <circle cx="100" cy="34" r="12" fill="#472b1d"/>
+                <rect x="81" y="106" width="38" height="48" rx="5" fill="#fbf7ee"/>
+                <rect x="88" y="115" width="24" height="5" rx="2" fill="#472b1d"/>
+                <rect x="91" y="127" width="18" height="4" rx="2" fill="#d8a583"/>
+                <circle cx="100" cy="143" r="5" fill="#1e3a2f"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Renewal Face Serum</h3>
+              <p class="product-note">Bakuchiol 1% · Evening use</p>
+              <p class="price">From $58</p>
+              <button class="btn btn-quick" type="button" data-quick-add="serum">Quick add</button>
+            </div>
+          </li>
+
+          <li class="product-card" data-product="moisturizer">
+            <div class="product-media media-sand">
+              <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <rect x="52" y="96" width="96" height="74" rx="13" fill="#fbf7ee" stroke="#1e3a2f" stroke-opacity=".25"/>
+                <rect x="46" y="74" width="108" height="26" rx="10" fill="#9db29a"/>
+                <circle cx="100" cy="133" r="13" fill="#1e3a2f"/>
+                <path d="M100 142c-6-4.2-8.4-8.6-8.4-14 5.2.3 7.5-3.3 8.4-7.8.9 4.5 3.2 8.1 8.4 7.8 0 5.4-2.4 9.8-8.4 14Z" fill="#dce5d8"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Cloud Whip Moisturizer</h3>
+              <p class="product-note">Ceramides + squalane · Day &amp; night</p>
+              <p class="price">From $46</p>
+              <button class="btn btn-quick" type="button" data-quick-add="moisturizer">Quick add</button>
+            </div>
+          </li>
+
+          <li class="product-card" data-product="oil">
+            <div class="product-media media-forest">
+              <span class="badge badge-light">Refillable</span>
+              <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <rect x="74" y="66" width="52" height="104" rx="11" fill="#f4efe4"/>
+                <rect x="89" y="40" width="22" height="30" rx="4" fill="#c96f4a"/>
+                <rect x="84" y="96" width="32" height="50" rx="5" fill="#1e3a2f"/>
+                <rect x="90" y="106" width="20" height="5" rx="2" fill="#f4efe4"/>
+                <rect x="93" y="118" width="14" height="4" rx="2" fill="#9db29a"/>
+                <circle cx="100" cy="134" r="5" fill="#c96f4a"/>
+              </svg>
+            </div>
+            <div class="product-info">
+              <h3>Botanical Face Oil</h3>
+              <p class="product-note">Rosehip + sea buckthorn · 3 drops</p>
+              <p class="price">From $42</p>
+              <button class="btn btn-quick" type="button" data-quick-add="oil">Quick add</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Ritual -->
+      <section class="section ritual" id="ritual" aria-labelledby="ritualHeading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The ritual</p>
+            <h2 id="ritualHeading">Five minutes, twice a day</h2>
+          </div>
+        </div>
+        <ol class="ritual-steps">
+          <li>
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Cleanse</h3>
+            <p>Massage the milk cleanser onto dry skin for sixty seconds. Rinse lukewarm, never hot.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Treat</h3>
+            <p>Press three drops of serum or oil into damp skin. Damp skin absorbs up to twice as much.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Seal</h3>
+            <p>Finish with Cloud Whip to lock everything in. In the morning, SPF goes on last.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq" aria-labelledby="faqHeading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Questions</p>
+            <h2 id="faqHeading">Before you ask</h2>
+          </div>
+          <p class="section-lede">
+            Each question below is a theme-editor <em>block</em> — the merchant can
+            add, remove and reorder them without touching Liquid.
+          </p>
+        </div>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faqPanel1" id="faqTrigger1">
+                Is Verdana Skin suitable for sensitive skin?
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faqPanel1" role="region" aria-labelledby="faqTrigger1" hidden>
+              <p>Every formula is dermatologist reviewed and available fragrance-free. We still recommend a patch test behind the ear for three days before starting any new product — that advice applies to every brand, including ours.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faqPanel2" id="faqTrigger2">
+                How does the refill program work?
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faqPanel2" role="region" aria-labelledby="faqTrigger2" hidden>
+              <p>Keep your original glass bottle and order a refill pouch at 15% off. Refills ship in compostable packaging, and each one keeps a glass bottle in circulation instead of a landfill.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faqPanel3" id="faqTrigger3">
+                What if a product doesn’t work for me?
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faqPanel3" role="region" aria-labelledby="faqTrigger3" hidden>
+              <p>Return it within 60 days — opened, half-used or empty — for a full refund. Skincare is personal, and you shouldn’t pay for a product your skin disagrees with.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faqPanel4" id="faqTrigger4">
+                How long does shipping take?
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faqPanel4" role="region" aria-labelledby="faqTrigger4" hidden>
+              <p>Orders leave our studio within one business day. Standard delivery takes 3–5 business days and is free over $75; express options appear at checkout.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="section newsletter" id="newsletter" aria-labelledby="newsletterHeading">
+        <div class="newsletter-inner">
+          <p class="eyebrow eyebrow-light">The Sunday Skin Letter</p>
+          <h2 id="newsletterHeading">One useful email a week.</h2>
+          <p>Ingredient explainers, routine tweaks for the season, and early access to small-batch runs. No noise, unsubscribe anytime.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label class="visually-hidden" for="newsletterEmail">Email address</label>
+            <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn btn-light" type="submit">Join free</button>
+          </form>
+          <p class="form-message" id="newsletterMessage" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-brand">Verdana<em>Skin</em></p>
+        <p>
+          Self-initiated demo build by <strong>Syed Ali Shah</strong> — a fictional brand
+          created to demonstrate Shopify custom sections. Not client work; no real
+          products, orders or customers.
+        </p>
+        <p class="footer-meta">Shopify · Dawn · Liquid · Custom sections · Metafields</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ============ QUICK ADD DIALOG ============ -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <div class="quick-add" id="quickAdd" role="dialog" aria-modal="true" aria-labelledby="quickAddTitle" hidden>
+    <button class="dialog-close" id="quickAddClose" type="button" aria-label="Close quick add">×</button>
+    <p class="eyebrow">Quick add</p>
+    <h2 id="quickAddTitle">Product</h2>
+    <p class="quick-add-note" id="quickAddNote"></p>
+
+    <fieldset class="variant-group">
+      <legend id="variantLegend">Size</legend>
+      <div class="variant-options" id="variantOptions"></div>
+    </fieldset>
+
+    <div class="quick-add-row">
+      <div class="qty-stepper">
+        <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+        <output id="qtyValue" aria-live="polite">1</output>
+        <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+      </div>
+      <p class="quick-add-price" id="quickAddPrice">$0</p>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="quickAddSubmit" type="button">Add to cart</button>
+    <p class="dialog-hint">Variant selection mirrors Shopify’s product form — each option is a real variant with its own price and SKU in a live theme.</p>
+  </div>
+
+  <!-- ============ CART DRAWER ============ -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="cart-head">
+      <h2 id="cartTitle">Your cart <span id="cartDrawerCount">(0)</span></h2>
+      <button class="dialog-close" id="cartClose" type="button" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="shipping-progress">
+      <p id="shippingMessage">You’re $75 away from free shipping.</p>
+      <div class="progress-track" role="progressbar" aria-label="Progress to free shipping"
+           aria-valuemin="0" aria-valuemax="75" aria-valuenow="0" id="shippingBar">
+        <span id="shippingFill"></span>
+      </div>
+    </div>
+
+    <ul class="cart-items" id="cartItems"></ul>
+    <p class="cart-empty" id="cartEmpty">Your cart is empty. The core four are a good place to start.</p>
+
+    <div class="cart-foot" id="cartFoot" hidden>
+      <div class="cart-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <div class="cart-row cart-row-muted"><span>Shipping</span><span id="cartShipping">Calculated at checkout</span></div>
+      <button class="btn btn-primary btn-block" id="checkoutButton" type="button">Check out</button>
+      <p class="dialog-hint" id="checkoutHint">Demo checkout — no payment is processed.</p>
+    </div>
+  </aside>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

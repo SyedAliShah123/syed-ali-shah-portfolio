@@ -434,7 +434,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefilledService
                       aria-label="CMS platform or build scope"
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      placeholder="e.g. WordPress ACF Pro / Shopify Liquid / Wix Studio / Webflow"
+                      placeholder="e.g. Figma to WordPress / WooCommerce store / Shopify sections"
                       className="w-full px-4 py-3 rounded-2xl bg-[#F6F6F4] dark:bg-white/5 border border-black/15 dark:border-white/15 text-[#0A0A0A] dark:text-white placeholder:text-neutral-500 text-sm focus:outline-none focus:border-black dark:focus:border-[#E0FF00] transition-colors font-sans"
                     />
                   </div>

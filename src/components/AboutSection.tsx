@@ -7,12 +7,12 @@ const PRINCIPLES = [
   {
     icon: Code2,
     title: 'Clean Code & Structure',
-    description: 'Zero reliance on heavy page-builder bloat. Written with native PHP, Liquid, Velo JS, and modern CSS.',
+    description: 'Elementor Pro, Breakdance, Liquid, and Velo JS used with clean structure — global styles, ACF fields, and sections you can edit without breaking layout.',
   },
   {
     icon: Zap,
-    title: 'Performance & CWV',
-    description: 'Engineered for sub-second LCP and high Google PageSpeed scores across all responsive breakpoints.',
+    title: 'Performance & Accessibility',
+    description: 'Speed optimization, responsive QA, and accessibility checks on every build, with honest before/after PageSpeed reporting on fix-up work.',
   },
   {
     icon: ShieldCheck,
@@ -57,10 +57,10 @@ export const AboutSection: React.FC = () => {
 
           <div className="lg:col-span-7 space-y-4">
             <p className="text-base sm:text-xl text-neutral-800 dark:text-neutral-200 font-normal leading-relaxed font-sans">
-              I am a <strong className="font-semibold text-black dark:text-white">CMS Developer</strong> based in <strong className="font-semibold text-black dark:text-white">Karachi, Pakistan</strong>, currently engineering high-performance web systems at <strong className="font-semibold text-black dark:text-white">Peachy Digitals</strong>. I specialize in bespoke builds across <strong className="font-semibold text-black dark:text-[#E0FF00]">WordPress (ACF Pro, Elementor, Breakdance, Divi 5)</strong>, <strong className="font-semibold text-black dark:text-[#E0FF00]">Shopify Liquid 2.0</strong>, <strong className="font-semibold text-black dark:text-[#E0FF00]">Wix Studio (Velo)</strong>, and <strong className="font-semibold text-black dark:text-[#E0FF00]">Webflow</strong>.
+              I am a <strong className="font-semibold text-black dark:text-white">CMS Developer</strong> based in <strong className="font-semibold text-black dark:text-white">Karachi, Pakistan</strong>, currently working at <strong className="font-semibold text-black dark:text-white">Peachy Digitals</strong>. My core platforms are <strong className="font-semibold text-black dark:text-[#E0FF00]">WordPress (Elementor Pro, Breakdance, ACF, WooCommerce, Tutor LMS)</strong>, <strong className="font-semibold text-black dark:text-[#E0FF00]">Shopify (Dawn, custom Liquid sections)</strong>, and <strong className="font-semibold text-black dark:text-[#E0FF00]">Wix Studio (Velo JS)</strong>.
             </p>
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-              My development philosophy focuses on clean semantic structure, zero page-builder bloat, modular template hooks, and sub-second Core Web Vitals to convert both human visitors and AI-driven queries into real business results.
+              Webflow, Squarespace, and Figma/UI design are extended services: I deliver them with trusted collaborators who specialize in those areas, while I manage the project, communication, and quality checks. The demo builds on this site are self-initiated and fully mine to show — click through them to verify the work.
             </p>
           </div>
         </div>
@@ -93,7 +93,7 @@ export const AboutSection: React.FC = () => {
                     Syed Ali Shah
                   </div>
                   <div className="text-xs font-mono text-neutral-300">
-                    WordPress • Shopify • Wix Studio • Webflow
+                    WordPress • Shopify • Wix Studio
                   </div>
                 </div>
               </div>
@@ -146,6 +146,46 @@ export const AboutSection: React.FC = () => {
               >
                 Get in Touch →
               </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Experience, Education & Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-neutral-700 dark:text-neutral-300 font-semibold">
+              Experience
+            </div>
+            <div className="space-y-3">
+              <div className="p-6 rounded-2xl bg-white dark:bg-white/3 border border-black/10 dark:border-white/10 shadow-xs space-y-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-syne text-base sm:text-lg font-bold uppercase tracking-wider">CMS Developer — Peachy Digitals</h3>
+                  <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">Sep 2025 – Present</span>
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                  Building and maintaining WordPress, WooCommerce, Tutor LMS, and Shopify websites, including a course platform with 6–8 courses, PageSpeed optimization work, and recovery of a seriously compromised WordPress site.
+                </p>
+              </div>
+              <div className="p-6 rounded-2xl bg-white dark:bg-white/3 border border-black/10 dark:border-white/10 shadow-xs space-y-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-syne text-base sm:text-lg font-bold uppercase tracking-wider">WordPress Developer — Digitech Infra Associates</h3>
+                  <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">Sep 2024 – Feb 2025</span>
+                </div>
+                <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                  WordPress website development, page building, and site maintenance.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 space-y-4">
+            <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-neutral-700 dark:text-neutral-300 font-semibold">
+              Education &amp; Languages
+            </div>
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/3 border border-black/10 dark:border-white/10 shadow-xs space-y-3 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              <p><strong className="text-black dark:text-white">B.Sc. Computer Science</strong> — Federal Urdu University of Arts, Sciences &amp; Technology, Karachi (2026)</p>
+              <p><strong className="text-black dark:text-white">Meta Front-End Development</strong> certification (2024)</p>
+              <p><strong className="text-black dark:text-white">Languages:</strong> English, Urdu, Pashto</p>
             </div>
           </div>
         </div>

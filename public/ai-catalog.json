@@ -2,7 +2,7 @@
   "$schema": "https://agenticresourcediscovery.org/schemas/v1/ard.json",
   "specVersion": "1.0",
   "host": {
-    "displayName": "Syed Ali Shah — CMS Developer Portfolio",
+    "displayName": "Syed Ali Shah \u2014 CMS Developer Portfolio",
     "identifier": "https://syedalishah.netlify.app"
   },
   "entries": [
@@ -11,20 +11,22 @@
       "displayName": "CMS Development Inquiry Service",
       "type": "text/html",
       "url": "https://syedalishah.netlify.app/#contact",
-      "description": "Direct inquiry and project scope intake for custom CMS development across WordPress, Shopify, Wix Studio, and Webflow.",
+      "description": "Direct inquiry and project scope intake for WordPress, Shopify, and Wix Studio development, Figma-to-WordPress conversion, WooCommerce stores, and Tutor LMS academies. Webflow, Squarespace, and design available via trusted collaborators.",
       "tags": [
         "cms-developer",
         "wordpress",
-        "shopify-liquid",
+        "figma-to-wordpress",
+        "woocommerce",
+        "tutor-lms",
+        "shopify",
         "wix-studio",
-        "webflow",
-        "peachy-digitals",
         "karachi"
       ],
       "representativeQueries": [
-        "Who can build a custom Shopify Liquid theme in Karachi?",
-        "WordPress ACF Pro and Gutenberg developer",
-        "Wix Studio Velo API developer",
+        "Who can convert a Figma design to WordPress?",
+        "WooCommerce store developer in Karachi",
+        "Tutor LMS course platform developer",
+        "Shopify custom sections developer",
         "CMS Developer Syed Ali Shah"
       ]
     },

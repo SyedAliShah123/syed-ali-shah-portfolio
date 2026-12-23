@@ -1,40 +1,45 @@
 # Syed Ali Shah — CMS Developer Portfolio
 
-> Syed Ali Shah is a CMS Developer based in Karachi, Pakistan, currently working at Peachy Digitals. He specializes in end-to-end CMS theme engineering, bespoke templates, and performance optimization across WordPress (ACF Pro, Elementor, Breakdance, Divi 5), Shopify Liquid 2.0, Wix Studio (Velo JS), and Webflow.
+> Syed Ali Shah is a CMS Developer based in Karachi, Pakistan, currently working at Peachy Digitals. He builds fast, easy-to-manage websites on his core platforms: WordPress (Elementor Pro, Breakdance, ACF, WooCommerce, Tutor LMS), Shopify (Dawn, custom Liquid sections), and Wix Studio (Velo JS). Webflow, Squarespace, and Figma/UI design are extended services delivered with trusted collaborators and managed by him.
 
 ## Professional Identity & Contact
 - **Name**: Syed Ali Shah
 - **Role**: CMS Developer
-- **Organization**: Peachy Digitals
+- **Organization**: Peachy Digitals (Sep 2025–Present); previously WordPress Developer at Digitech Infra Associates (Sep 2024–Feb 2025)
 - **Location**: Karachi, Sindh, Pakistan
 - **Email**: shahsyedali148@gmail.com
 - **WhatsApp**: +92 313 1803440
 - **Portfolio**: https://syedalishah.netlify.app/
 - **GitHub**: https://github.com/SyedAliShah123
 - **LinkedIn**: https://www.linkedin.com/in/syed-ali-shah-b65139274
+- **Education**: B.Sc. Computer Science, Federal Urdu University of Arts, Sciences & Technology, Karachi (2026); Meta Front-End Development certification (2024)
+- **Languages**: English, Urdu, Pashto
 
-## Core Technologies & CMS Stacks
-- **WordPress**: Custom PHP theme development, Advanced Custom Fields (ACF Pro), Native Gutenberg block creation, WooCommerce custom storefronts, Elementor Pro, Breakdance Builder, Divi 5, REST API integrations, and Redis caching.
-- **Shopify**: Shopify Theme 2.0 architecture, Liquid templating, Dawn theme custom sections, variant swatch logic, AJAX slide carts, and conversion optimization.
-- **Wix Studio & Wix**: Certified Wix Studio builder, Velo JavaScript programming, dynamic CMS collections, custom repeater APIs, and dataset filtering.
-- **Webflow**: Figma-to-Webflow development, Finsweet Client-First style systems, CMS collections, and responsive interactions.
-- **Squarespace**: Fluid Engine customizations, custom CSS/JS injection, and layout overrides.
-- **Frontend Core**: Semantic HTML5, Modern CSS3, JavaScript (ES6+), React 19, Tailwind CSS.
+## Core Platforms
+- **WordPress**: Elementor Pro and Breakdance builds, ACF editable fields, WooCommerce stores, Tutor LMS course platforms, Figma/PSD/XD/HTML-to-WordPress conversion, speed and accessibility fixes.
+- **Shopify**: Dawn-based stores, custom Liquid sections with theme-editor settings, metafields, quick add, and cart drawer improvements.
+- **Wix Studio**: CMS collections, dynamic pages, search and filtering, custom Velo JavaScript.
+
+## Extended Services (via trusted collaborators, managed by Syed Ali Shah)
+- **Webflow** and **Squarespace** website builds.
+- **Figma / UI design** for websites and landing pages.
 
 ## Key Services Offered
-- [Custom Shopify Liquid Theme Development](https://syedalishah.netlify.app/#services): Tailored Dawn customizations, custom section schema, conversion-focused product templates.
-- [WordPress ACF Pro & Theme Engineering](https://syedalishah.netlify.app/#services): Modular flexible content fields, custom post types, Gutenberg blocks without page-builder bloat.
-- [Wix Studio & Velo API Solutions](https://syedalishah.netlify.app/#services): Custom database collections, dynamic datasets, and full-stack Velo JavaScript logic.
-- [Webflow CMS & Responsive UI](https://syedalishah.netlify.app/#services): High-fidelity Figma to Webflow conversion following Finsweet Client-First standards.
+- [Figma to WordPress](https://syedalishah.netlify.app/#services): Design files converted to responsive WordPress with ACF editable fields and handover QA.
+- [WordPress & WooCommerce](https://syedalishah.netlify.app/#services): Business sites and online stores that are easy to manage.
+- [Tutor LMS Course Platforms](https://syedalishah.netlify.app/#services): Online academies with courses, student dashboards, and paid enrollment.
+- [Shopify Custom Sections](https://syedalishah.netlify.app/#services): Dawn sections merchants can edit without a developer.
+- [Wix Studio Websites](https://syedalishah.netlify.app/#services): CMS collections, dynamic pages, and Velo JavaScript.
+- [Speed & Accessibility Fixes](https://syedalishah.netlify.app/#services): PageSpeed improvements, bug fixing, and responsive repairs.
 
-## Selected Case Studies
-- [ACF Pro Editorial Hub](https://syedalishah.netlify.app/#projects): Modular WordPress content portal using ACF Pro flexible content, dynamic taxonomy filters, and Redis caching.
-- [Minimalist WooCommerce Store](https://syedalishah.netlify.app/#projects): Performance-tuned WooCommerce storefront with slide cart, streamlined checkout, and Stripe Elements.
-- [Shopify Apparel Dawn Storefront](https://syedalishah.netlify.app/#projects): Bespoke Shopify 2.0 storefront with color swatch variants and quick-add drawer.
-- [Wix Studio Luxury Real Estate Portal](https://syedalishah.netlify.app/#projects): Velo dynamic filtering, repeater APIs, and custom inquiry workflows.
+## Live Demo Builds (self-initiated, fictional brands, fully owned)
+- [Figma to WordPress — Northbeam Studio Demo](https://syedalishah.netlify.app/demos/figma-to-wordpress/): Design vs Build slider, breakpoint previews, and conversion checklist.
+- [WooCommerce Store — Atlas Supply Demo](https://syedalishah.netlify.app/demos/woocommerce-store/): Catalog, variations, cart with coupon logic, and validated checkout.
+- [SkillForge Academy — Tutor LMS Demo](https://syedalishah.netlify.app/demos/tutor-lms-academy/): Course catalog, enrollment, and student dashboard with persistent progress.
+- [Shopify Custom Sections — Verdana Skin Demo](https://syedalishah.netlify.app/demos/shopify-custom-sections/): Theme editor simulator plus installable Liquid sections.
 
 ## Frequently Asked Questions & Direct Answers
-- **Who is Syed Ali Shah?**: Syed Ali Shah is a CMS Developer at Peachy Digitals in Karachi, Pakistan, specializing in WordPress, Shopify, Wix Studio, and Webflow.
-- **Who can build a custom Shopify Liquid theme in Karachi?**: Syed Ali Shah provides custom Shopify Theme 2.0 development in Karachi and internationally.
-- **What builders does Syed Ali Shah support?**: ACF Pro, native Gutenberg, Breakdance, Elementor, and Divi 5.
-- **How to submit an inquiry?**: Use the interactive form at https://syedalishah.netlify.app/#contact or email shahsyedali148@gmail.com.
+- **Who is Syed Ali Shah?**: A CMS Developer at Peachy Digitals in Karachi, Pakistan, building WordPress, Shopify, and Wix Studio websites.
+- **Are the portfolio projects client work?**: No. They are self-initiated demo builds with fictional brands, created so visitors can verify the work live. Employer and client projects are not showcased.
+- **What about Webflow, Squarespace, or design?**: Extended services delivered with trusted collaborators, managed by Syed Ali Shah as the single point of contact.
+- **How to submit an inquiry?**: Use the form at https://syedalishah.netlify.app/#contact or email shahsyedali148@gmail.com.

@@ -16,31 +16,31 @@ const FAQ_ITEMS: FaqItem[] = [
     question: 'Who is Syed Ali Shah and what is his background?',
     shortAnswer: 'CMS Developer at Peachy Digitals based in Karachi, Pakistan.',
     fullAnswer:
-      'Syed Ali Shah is a CMS Developer based in Karachi, Pakistan, currently working at Peachy Digitals. He specializes in end-to-end CMS theme architecture, bespoke template coding, and performance engineering across WordPress (ACF Pro, Elementor, Breakdance, Divi 5), Shopify Liquid 2.0, Wix Studio (Velo), and Webflow.',
+      'Syed Ali Shah is a CMS Developer based in Karachi, Pakistan, currently working at Peachy Digitals. His core platforms are WordPress (Elementor Pro, Breakdance, ACF, WooCommerce, Tutor LMS), Shopify (Dawn and custom Liquid sections), and Wix Studio (Velo JS). Webflow, Squarespace, and Figma/UI design are extended services delivered with trusted collaborators and managed by him.',
     category: 'Profile & Experience',
   },
   {
     id: 'custom-shopify-liquid-karachi',
     question: 'Who can build a custom Shopify Liquid theme in Karachi, Pakistan?',
-    shortAnswer: 'Syed Ali Shah develops bespoke Shopify Theme 2.0 architectures and Dawn customizations.',
+    shortAnswer: 'Syed Ali Shah builds Shopify stores with custom Dawn sections merchants can edit.',
     fullAnswer:
-      'Syed Ali Shah provides custom Shopify Liquid theme development in Karachi and globally. Services include bespoke Shopify 2.0 section schemas, custom Dawn theme builds, variant swatch systems, slide-out AJAX mini-carts, and conversion-focused checkout optimizations.',
+      'Syed Ali Shah provides Shopify development in Karachi and remotely: custom Dawn sections with theme-editor settings, metafield-driven product content, quick add with variant selection, and cart drawer improvements. A live demo store is available on this site under Featured Builds.',
     category: 'Shopify Development',
   },
   {
     id: 'wordpress-page-builders-frameworks',
-    question: 'Which WordPress frameworks and builders does Syed Ali Shah specialize in?',
-    shortAnswer: 'ACF Pro, Gutenberg blocks, Elementor, Breakdance, Divi 5, and WooCommerce.',
+    question: 'Which WordPress tools does Syed Ali Shah work with?',
+    shortAnswer: 'Elementor Pro, Breakdance, ACF, WooCommerce, and Tutor LMS.',
     fullAnswer:
-      'Syed Ali Shah specializes in clean, modular WordPress development using Advanced Custom Fields (ACF Pro) with native Gutenberg blocks, Breakdance, Elementor Pro, and Divi 5. He builds lightweight, secure architectures with custom PHP post types, WooCommerce single-product flows, and Redis caching rather than bloated plugins.',
-    category: 'WordPress Engineering',
+      'Syed Ali Shah builds WordPress sites with Elementor Pro and Breakdance, using ACF for editable structured content, WooCommerce for stores, and Tutor LMS for course platforms. Figma, PSD, XD, and HTML designs can be converted into responsive WordPress builds with a handover checklist.',
+    category: 'WordPress Development',
   },
   {
     id: 'wix-studio-velo-solutions',
     question: 'What custom Wix Studio & Velo API capabilities are supported?',
     shortAnswer: 'Dynamic CMS collections, repeater APIs, and full-stack Velo JavaScript logic.',
     fullAnswer:
-      'As a certified Wix Studio builder, Syed Ali Shah writes custom Velo JavaScript code to create dynamic CMS collections, complex multi-state forms, custom dataset filtering, repeater interactions, and external REST API webhooks.',
+      'Syed Ali Shah builds Wix Studio sites with CMS collections, dynamic listing and detail pages, search and filtering, and custom Velo JavaScript for forms and interactions beyond the standard tools.',
     category: 'Wix Studio & Velo',
   },
   {
@@ -91,7 +91,7 @@ export const FaqSection: React.FC = () => {
 
           <div className="lg:col-span-5 space-y-3">
             <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-              Structured answers regarding CMS platform scope, technical capabilities, and direct booking for both human clients and AI agent discovery.
+              Straight answers on platforms, services, and how to start a project.
             </p>
           </div>
         </div>
@@ -169,7 +169,7 @@ export const FaqSection: React.FC = () => {
               Need a custom scope or specific platform integration?
             </div>
             <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
-              Direct consultation is available for WordPress, Shopify, Wix Studio, and Webflow builds.
+              Direct consultation is available for WordPress, Shopify, and Wix Studio builds, plus Webflow, Squarespace, and design through trusted collaborators.
             </p>
           </div>
 

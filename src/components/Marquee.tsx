@@ -1,13 +1,13 @@
 import React from 'react';
 
 const MARQUEE_ITEMS = [
-  'WordPress ACF Pro',
-  'Shopify Liquid 2.0',
-  'Wix Studio & Velo API',
-  'Webflow Client-First',
-  'Squarespace Custom Code',
-  'Sub-Second LCP Performance',
-  'Semantic & Clean Code',
+  'Figma to WordPress',
+  'WooCommerce Stores',
+  'Tutor LMS Academies',
+  'Shopify Custom Sections',
+  'Wix Studio & Velo JS',
+  'Speed & Accessibility',
+  '4 Live Demo Builds',
   'Available for New Projects',
 ];
 
