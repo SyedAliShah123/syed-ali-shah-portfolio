@@ -1,0 +1,328 @@
+
+{%- comment -%}
+  Featured Collection (Custom) — Verdana Skin demo section
+  Self-initiated demo build by Syed Ali Shah. Not client work.
+
+  The merchant picks a collection, how many products to show, columns
+  on desktop, spacing and whether quick add is enabled — the same
+  controls shown in the static demo's theme editor simulator.
+  Product badges and notes can come from metafields
+  (custom.badge, custom.card_note) so merchandising stays in the admin.
+{%- endcomment -%}
+
+<section
+  class="featured-custom page-width"
+  style="
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    --columns-desktop: {{ section.settings.columns_desktop }};
+  "
+>
+  <div class="featured-custom__head">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="featured-custom__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="featured-custom__heading">{{ section.settings.heading | escape }}</h2>
+    </div>
+    {%- if section.settings.description != blank -%}
+      <div class="featured-custom__lede rte">{{ section.settings.description }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- assign collection = section.settings.collection -%}
+  {%- if collection != blank and collection.products.size > 0 -%}
+    <ul class="featured-custom__grid" role="list">
+      {%- for product in collection.products limit: section.settings.products_to_show -%}
+        <li class="featured-custom__card">
+          <a class="featured-custom__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+            {%- if product.metafields.custom.badge.value != blank -%}
+              <span class="featured-custom__badge">{{ product.metafields.custom.badge.value | escape }}</span>
+            {%- elsif product.compare_at_price > product.price -%}
+              <span class="featured-custom__badge">Sale</span>
+            {%- endif -%}
+            {%- if product.featured_media != blank -%}
+              {{
+                product.featured_media
+                | image_url: width: 720
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '360, 540, 720',
+                  sizes: '(min-width: 990px) 25vw, 50vw',
+                  alt: product.featured_media.alt | default: product.title | escape
+              }}
+            {%- endif -%}
+          </a>
+
+          <div class="featured-custom__info">
+            <h3 class="featured-custom__title">
+              <a href="{{ product.url }}">{{ product.title | escape }}</a>
+            </h3>
+            {%- if product.metafields.custom.card_note.value != blank -%}
+              <p class="featured-custom__note">{{ product.metafields.custom.card_note.value | escape }}</p>
+            {%- endif -%}
+            <p class="featured-custom__price">
+              {%- if product.price_varies -%}From {% endif -%}
+              {{ product.price_min | money }}
+              {%- if product.compare_at_price > product.price -%}
+                <s>{{ product.compare_at_price | money }}</s>
+              {%- endif -%}
+            </p>
+
+            {%- if section.settings.show_quick_add -%}
+              {%- comment -%}
+                Quick add with variant selection. Single-variant products post
+                straight to /cart/add; multi-variant products open a variant
+                picker (rendered by the theme's quick-add modal snippet, or
+                the <quick-add-modal> component in Dawn). The form below is
+                the no-JS fallback so add-to-cart works either way.
+              {%- endcomment -%}
+              {%- if product.variants.size > 1 -%}
+                <modal-opener data-modal="#QuickAdd-{{ product.id }}">
+                  <button
+                    class="button button--secondary featured-custom__quick"
+                    type="button"
+                    aria-haspopup="dialog"
+                  >
+                    Quick add
+                  </button>
+                </modal-opener>
+                <quick-add-modal id="QuickAdd-{{ product.id }}" class="quick-add-modal">
+                  <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Quick add {{ product.title | escape }}"
+                    tabindex="-1"
+                  >
+                    {%- comment -%}
+                      In Dawn this content is fetched from the product URL with
+                      ?section_id=quick-add via the Section Rendering API, so
+                      variant price/availability always match the product page.
+                    {%- endcomment -%}
+                  </div>
+                </quick-add-modal>
+              {%- else -%}
+                {%- form 'product', product, class: 'featured-custom__form' -%}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button
+                    class="button button--secondary featured-custom__quick"
+                    type="submit"
+                    {% unless product.available %}disabled{% endunless %}
+                  >
+                    {%- if product.available -%}Quick add{%- else -%}Sold out{%- endif -%}
+                  </button>
+                {%- endform -%}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <p class="featured-custom__empty">
+      Choose a collection in the theme editor to display products here.
+    </p>
+  {%- endif -%}
+</section>
+
+<style>
+  .featured-custom__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .featured-custom__eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #c96f4a;
+    margin: 0 0 0.9rem;
+  }
+  .featured-custom__heading {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+    color: #1e3a2f;
+    margin: 0;
+  }
+  .featured-custom__lede {
+    max-width: 44ch;
+    color: #5d6b62;
+  }
+  .featured-custom__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-desktop), minmax(0, 1fr));
+    gap: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .featured-custom__card {
+    background: #ffffff;
+    border: 1px solid #ddd5c4;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .featured-custom__media {
+    position: relative;
+    display: block;
+    background: #dce5d8;
+  }
+  .featured-custom__media img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .featured-custom__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #1e3a2f;
+    color: #f4efe4;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .featured-custom__info {
+    padding: 1.25rem 1.4rem 1.5rem;
+    display: grid;
+    gap: 0.3rem;
+    flex: 1;
+  }
+  .featured-custom__title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.22rem;
+    margin: 0;
+  }
+  .featured-custom__title a {
+    color: #1e3a2f;
+    text-decoration: none;
+  }
+  .featured-custom__note {
+    color: #5d6b62;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .featured-custom__price {
+    font-weight: 800;
+    margin: 0.4rem 0 0.75rem;
+  }
+  .featured-custom__price s {
+    color: #5d6b62;
+    font-weight: 600;
+    margin-left: 0.4rem;
+  }
+  .featured-custom__quick {
+    width: 100%;
+    margin-top: auto;
+  }
+  .featured-custom__empty {
+    border: 1px dashed #9db29a;
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    color: #5d6b62;
+  }
+  @media screen and (max-width: 989px) {
+    .featured-custom__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media screen and (max-width: 549px) {
+    .featured-custom__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured collection (custom)",
+  "tag": "section",
+  "class": "section-featured-custom",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Featured collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The core four"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Everything you need, nothing you don’t.</p>"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Products per row (desktop)",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection (custom)"
+    }
+  ]
+}
+{% endschema %}

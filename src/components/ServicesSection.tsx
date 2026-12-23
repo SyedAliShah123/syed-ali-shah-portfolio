@@ -46,7 +46,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           </div>
           <div className="lg:col-span-5">
             <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed">
-              Building dependable, responsive, and ultra-fast websites engineered specifically for content editors, scalability, and long-term maintainability.
+              Fast, responsive websites that are easy for you to manage after handover — with extended Webflow, Squarespace, and design services through trusted collaborators.
             </p>
           </div>
         </div>

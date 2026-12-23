@@ -1,18 +1,17 @@
 export type PlatformCategory =
   | 'all'
   | 'wordpress'
+  | 'woocommerce'
+  | 'lms'
   | 'shopify'
-  | 'wix'
-  | 'wix-studio'
-  | 'webflow'
-  | 'squarespace';
+  | 'portfolio';
 
 export interface Project {
   id: string;
   category: PlatformCategory;
   platform: string;
   title: string;
-  buildType: 'Concept Build' | 'Practice Project';
+  buildType: 'Self-Initiated Demo Build';
   focusArea: string;
   description: string;
   deliverables: string[];

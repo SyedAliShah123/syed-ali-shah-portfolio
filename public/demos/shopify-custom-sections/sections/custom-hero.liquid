@@ -1,0 +1,229 @@
+
+{%- comment -%}
+  Custom Hero — Verdana Skin demo section
+  Self-initiated demo build by Syed Ali Shah. Not client work.
+
+  Merchant-editable settings mirror the theme editor simulator in the
+  static demo: heading, button label/link, background + text color,
+  alignment and vertical spacing. Drop this file into a Dawn-based
+  theme's sections/ folder and it appears in the theme editor as
+  "Custom hero".
+{%- endcomment -%}
+
+<section
+  class="custom-hero color-{{ section.settings.color_scheme }}"
+  style="
+    --hero-bg: {{ section.settings.background_color }};
+    --hero-ink: {{ section.settings.text_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="custom-hero__inner page-width{% if section.settings.center_text %} custom-hero__inner--center{% endif %}">
+    <div class="custom-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="custom-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h1 class="custom-hero__heading">{{ section.settings.heading | escape }}</h1>
+
+      {%- if section.settings.subheading != blank -%}
+        <div class="custom-hero__sub rte">{{ section.settings.subheading }}</div>
+      {%- endif -%}
+
+      <div class="custom-hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="button button--primary" href="{{ section.settings.button_link }}">
+            {{ section.settings.button_label | escape }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a class="button button--secondary" href="{{ section.settings.secondary_link }}">
+            {{ section.settings.secondary_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.image != blank -%}
+      <div class="custom-hero__media">
+        {{
+          section.settings.image
+          | image_url: width: 960
+          | image_tag:
+            loading: 'eager',
+            widths: '480, 720, 960',
+            sizes: '(min-width: 990px) 45vw, 100vw',
+            alt: section.settings.image.alt | default: section.settings.heading | escape
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .custom-hero {
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+  }
+  .custom-hero__inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .custom-hero__inner--center .custom-hero__copy {
+    text-align: center;
+  }
+  .custom-hero__inner--center .custom-hero__actions {
+    justify-content: center;
+  }
+  .custom-hero__eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #c96f4a;
+    margin: 0 0 1.4rem;
+  }
+  .custom-hero__heading {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.4rem, 4.6vw, 4rem);
+    line-height: 1.12;
+    margin: 0;
+    color: inherit;
+  }
+  .custom-hero__sub {
+    margin-top: 1.25rem;
+    font-size: 1.08rem;
+    max-width: 46ch;
+  }
+  .custom-hero__inner--center .custom-hero__sub {
+    margin-inline: auto;
+  }
+  .custom-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.9rem;
+  }
+  .custom-hero__media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+  }
+  @media screen and (max-width: 989px) {
+    .custom-hero__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .custom-hero__media {
+      order: -1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .custom-hero * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Custom hero",
+  "tag": "section",
+  "class": "section-custom-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Botanical skincare · Small-batch"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Skin that feels like a deep breath."
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>Four considered formulas, made with cold-pressed botanicals and nothing your skin has to recover from.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the ritual"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#dce5d8"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1e3a2f"
+    },
+    {
+      "type": "checkbox",
+      "id": "center_text",
+      "label": "Center text",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom hero"
+    }
+  ]
+}
+{% endschema %}

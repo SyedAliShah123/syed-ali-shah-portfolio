@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northbeam Studio — Figma to WordPress Demo Build</title>
+<meta name="description" content="Self-initiated demo build by Syed Ali Shah showing a Figma design converted to a responsive WordPress-ready landing page. Northbeam Studio is a fictional brand created for this demonstration.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Northbeam Studio home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="36" height="36" rx="4" fill="#14201d"/>
+        <path d="M11 30V12l18 18V12" fill="none" stroke="#e8a06a" stroke-width="3.4" stroke-linecap="square"/>
+      </svg>
+      <span>Northbeam<em>Studio</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="#compare">Design vs Build</a>
+      <a href="#services">Services</a>
+      <a href="#spaces">Selected Spaces</a>
+      <a href="#process">Process</a>
+      <a href="#checklist">Conversion Checklist</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Start a Project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Architecture &amp; Interiors — Landing Page Demo</p>
+        <h1>Spaces designed around light, built around life.</h1>
+        <p class="lede">Northbeam Studio is a fictional architecture practice created for this demo. The page you are reading started life as a Figma frame — every section below shows how that design becomes a fast, editable, responsive WordPress build.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#compare">See Design vs Build</a>
+          <a class="btn btn-ghost" href="#checklist">Conversion Checklist</a>
+        </div>
+        <ul class="spec-chips" aria-label="Build specifications">
+          <li>8pt spacing grid</li>
+          <li>1440 / 768 / 390 frames</li>
+          <li>Elementor &amp; Breakdance ready</li>
+          <li>ACF editable fields</li>
+        </ul>
+      </div>
+      <figure class="hero-visual" aria-label="Illustrated building facade with arched windows and a sun disc">
+        <svg viewBox="0 0 560 520" role="img" aria-labelledby="hero-svg-title">
+          <title id="hero-svg-title">Flat illustration of a modern building facade</title>
+          <rect x="0" y="0" width="560" height="520" fill="#e9dfcd"/>
+          <circle cx="452" cy="96" r="52" fill="#c96f3b"/>
+          <rect x="70" y="150" width="250" height="330" fill="#14201d"/>
+          <rect x="320" y="230" width="170" height="250" fill="#2c4038"/>
+          <g fill="#e8a06a">
+            <path d="M105 240a26 26 0 0 1 52 0v70h-52z"/>
+            <path d="M185 240a26 26 0 0 1 52 0v70h-52z"/>
+            <path d="M105 370a26 26 0 0 1 52 0v110h-52z"/>
+            <path d="M185 370a26 26 0 0 1 52 0v70h-52z"/>
+          </g>
+          <g fill="#f4efe7">
+            <rect x="350" y="270" width="46" height="64"/>
+            <rect x="416" y="270" width="46" height="64"/>
+            <rect x="350" y="362" width="46" height="64"/>
+            <rect x="416" y="362" width="46" height="118"/>
+          </g>
+          <rect x="40" y="480" width="480" height="10" fill="#14201d"/>
+          <g stroke="#14201d" stroke-width="5" stroke-linecap="round">
+            <path d="M52 480v-44M52 452l-18-16M52 444l18-20"/>
+            <path d="M516 480v-52M516 448l-20-18M516 440l18-22"/>
+          </g>
+        </svg>
+        <figcaption>Hero visual rebuilt as inline SVG — no stock imagery, nothing to slow the page down.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN VS BUILD ============ -->
+  <section class="section compare" id="compare">
+    <div class="wrap">
+      <p class="eyebrow">Interactive Proof</p>
+      <h2>Design vs Build</h2>
+      <p class="section-lede">Drag the handle. On the left is the Figma frame with its spec annotations — grid, spacing, type sizes. On the right is the live build: the same layout as clean, semantic, responsive code, structured the way it would be assembled in Elementor or Breakdance.</p>
+
+      <div class="compare-stage" id="compare-stage">
+        <!-- Live build layer (underneath) -->
+        <div class="compare-layer layer-build" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-nav"><span class="mock-logo"></span><span class="mock-links"><i></i><i></i><i></i></span><span class="mock-btn"></span></div>
+            <div class="mock-hero">
+              <div class="mock-copy">
+                <span class="mock-eyebrow">Architecture &amp; Interiors</span>
+                <span class="mock-h">Spaces designed around light.</span>
+                <span class="mock-p"></span><span class="mock-p short"></span>
+                <span class="mock-actions"><i class="solid"></i><i></i></span>
+              </div>
+              <div class="mock-art">
+                <svg viewBox="0 0 200 190" aria-hidden="true"><rect width="200" height="190" fill="#e9dfcd"/><circle cx="160" cy="36" r="20" fill="#c96f3b"/><rect x="30" y="55" width="90" height="125" fill="#14201d"/><rect x="120" y="85" width="55" height="95" fill="#2c4038"/><path d="M48 95a13 13 0 0 1 26 0v35H48z" fill="#e8a06a"/><path d="M82 95a13 13 0 0 1 26 0v35H82z" fill="#e8a06a"/></svg>
+              </div>
+            </div>
+            <div class="mock-cards"><i></i><i></i><i></i></div>
+            <span class="layer-tag tag-build">Live build — semantic HTML, responsive</span>
+          </div>
+        </div>
+        <!-- Figma frame layer (clipped) -->
+        <div class="compare-layer layer-design" id="layer-design" aria-hidden="true">
+          <div class="mock mock-design">
+            <div class="figma-bar"><span>Frame — Landing / Desktop</span><span>1440 × 1024</span></div>
+            <div class="mock-nav"><span class="mock-logo"></span><span class="mock-links"><i></i><i></i><i></i></span><span class="mock-btn"></span></div>
+            <div class="mock-hero">
+              <div class="mock-copy">
+                <span class="mock-eyebrow">Architecture &amp; Interiors</span>
+                <span class="mock-h">Spaces designed around light.</span>
+                <span class="mock-p"></span><span class="mock-p short"></span>
+                <span class="mock-actions"><i class="solid"></i><i></i></span>
+              </div>
+              <div class="mock-art">
+                <svg viewBox="0 0 200 190" aria-hidden="true"><rect width="200" height="190" fill="#e9dfcd"/><circle cx="160" cy="36" r="20" fill="#c96f3b"/><rect x="30" y="55" width="90" height="125" fill="#14201d"/><rect x="120" y="85" width="55" height="95" fill="#2c4038"/><path d="M48 95a13 13 0 0 1 26 0v35H48z" fill="#e8a06a"/><path d="M82 95a13 13 0 0 1 26 0v35H82z" fill="#e8a06a"/></svg>
+              </div>
+            </div>
+            <div class="mock-cards"><i></i><i></i><i></i></div>
+            <span class="spec spec-type">H1 · 64/68 · Serif</span>
+            <span class="spec spec-gap">gap 48</span>
+            <span class="spec spec-pad">padding 96</span>
+            <span class="spec spec-btn">radius 4 · #C96F3B</span>
+            <span class="layer-tag tag-design">Figma frame — specs &amp; grid</span>
+          </div>
+        </div>
+        <div class="compare-handle" id="compare-handle" aria-hidden="true"><span>⇔</span></div>
+      </div>
+      <label class="compare-control">
+        <span>Reveal the live build</span>
+        <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Comparison slider: percentage of Figma design shown">
+        <output id="compare-output" for="compare-range">50% design / 50% build</output>
+      </label>
+
+      <!-- Breakpoint switcher -->
+      <div class="breakpoints">
+        <div class="bp-copy">
+          <h3>One design, three frames</h3>
+          <p>The Figma file ships desktop, tablet, and mobile frames. The build follows them exactly — same hierarchy, reflowed layout, touch targets kept at 44px or larger. Switch the preview to see how the hero adapts.</p>
+          <div class="bp-buttons" role="group" aria-label="Breakpoint preview">
+            <button type="button" class="bp-btn is-active" data-bp="desktop" aria-pressed="true">Desktop · 1440</button>
+            <button type="button" class="bp-btn" data-bp="tablet" aria-pressed="false">Tablet · 768</button>
+            <button type="button" class="bp-btn" data-bp="mobile" aria-pressed="false">Mobile · 390</button>
+          </div>
+          <p class="bp-spec" id="bp-spec" aria-live="polite">Desktop 1440px — two-column hero, 96px section padding, 64px headline, full navigation.</p>
+        </div>
+        <div class="bp-frame bp-desktop" id="bp-frame">
+          <div class="bp-screen">
+            <div class="bp-nav"><span class="mock-logo"></span><span class="bp-nav-links"><i></i><i></i><i></i></span><span class="bp-burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="bp-hero">
+              <div class="bp-text">
+                <span class="mock-eyebrow">Architecture &amp; Interiors</span>
+                <span class="bp-h">Spaces designed around light.</span>
+                <span class="mock-p"></span>
+                <span class="mock-actions"><i class="solid"></i><i></i></span>
+              </div>
+              <div class="bp-art">
+                <svg viewBox="0 0 200 190" aria-hidden="true"><rect width="200" height="190" fill="#e9dfcd"/><circle cx="160" cy="36" r="20" fill="#c96f3b"/><rect x="30" y="55" width="90" height="125" fill="#14201d"/><rect x="120" y="85" width="55" height="95" fill="#2c4038"/><path d="M48 95a13 13 0 0 1 26 0v35H48z" fill="#e8a06a"/><path d="M82 95a13 13 0 0 1 26 0v35H82z" fill="#e8a06a"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <p class="eyebrow">What Northbeam Does</p>
+      <h2>Services, structured for editing</h2>
+      <p class="section-lede">In the WordPress build, each service below is one ACF repeater row — title, description, and icon — so the studio can add, reorder, or retire a service without touching the layout.</p>
+      <div class="card-grid">
+        <article class="card">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="28" fill="none" stroke="#c96f3b" stroke-width="3"/><path d="M6 14 24 4l18 10" fill="none" stroke="#14201d" stroke-width="3"/><rect x="20" y="28" width="8" height="14" fill="#14201d"/></svg>
+          <h3>Residential Architecture</h3>
+          <p>New homes and deep renovations planned around daylight, orientation, and the way a family actually moves through a day.</p>
+          <p class="card-meta">ACF fields: title · summary · icon · link</p>
+        </article>
+        <article class="card">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V20a14 14 0 0 1 28 0v22" fill="none" stroke="#c96f3b" stroke-width="3"/><path d="M4 42h40" stroke="#14201d" stroke-width="3"/><circle cx="24" cy="30" r="4" fill="#14201d"/></svg>
+          <h3>Interior Design</h3>
+          <p>Material palettes, joinery, and lighting schemes that carry the architecture indoors instead of decorating over it.</p>
+          <p class="card-meta">ACF fields: title · summary · icon · link</p>
+        </article>
+        <article class="card">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="14" height="34" fill="#14201d"/><rect x="26" y="20" width="14" height="22" fill="#c96f3b"/><g fill="#f4efe7"><rect x="12" y="14" width="6" height="6"/><rect x="12" y="26" width="6" height="6"/><rect x="30" y="26" width="6" height="6"/></g></svg>
+          <h3>Workplace &amp; Retail</h3>
+          <p>Studios, clinics, and small retail fitted out for flow first — reception, focus, storage, and the moments customers remember.</p>
+          <p class="card-meta">ACF fields: title · summary · icon · link</p>
+        </article>
+        <article class="card">
+          <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="9" fill="#c96f3b"/><path d="M8 42c3-8 9-12 16-12s13 4 16 12" fill="none" stroke="#14201d" stroke-width="3"/></svg>
+          <h3>Feasibility Studies</h3>
+          <p>Site, budget, and planning checks before design begins, so the first sketch is already standing on solid ground.</p>
+          <p class="card-meta">ACF fields: title · summary · icon · link</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED SPACES ============ -->
+  <section class="section section-alt" id="spaces">
+    <div class="wrap">
+      <p class="eyebrow">Selected Spaces</p>
+      <h2>Project cards, ready for a custom post type</h2>
+      <p class="section-lede">These three fictional projects show the pattern: in WordPress each card is a “Project” post with ACF fields for location, year, scope, and gallery — the grid updates itself as new work is published.</p>
+      <div class="card-grid card-grid-3">
+        <article class="project">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Illustration of a courtyard house">
+            <rect width="400" height="260" fill="#e9dfcd"/><circle cx="330" cy="52" r="30" fill="#c96f3b"/>
+            <rect x="60" y="90" width="180" height="140" fill="#14201d"/><rect x="240" y="130" width="110" height="100" fill="#2c4038"/>
+            <path d="M90 140a18 18 0 0 1 36 0v50H90z" fill="#e8a06a"/><path d="M150 140a18 18 0 0 1 36 0v50h-36z" fill="#e8a06a"/>
+            <rect x="265" y="160" width="28" height="42" fill="#f4efe7"/><rect x="305" y="160" width="28" height="70" fill="#f4efe7"/>
+            <rect x="30" y="230" width="340" height="8" fill="#14201d"/>
+          </svg>
+          <div class="project-body">
+            <h3>Courtyard House</h3>
+            <p>A family home wrapped around a shaded court, so every room borrows light without borrowing heat.</p>
+            <ul class="project-meta"><li>Residential</li><li>New build</li><li>ACF gallery</li></ul>
+          </div>
+        </article>
+        <article class="project">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Illustration of a studio interior with arched shelving">
+            <rect width="400" height="260" fill="#2c4038"/>
+            <path d="M70 230V110a45 45 0 0 1 90 0v120z" fill="#e9dfcd"/>
+            <path d="M190 230V110a45 45 0 0 1 90 0v120z" fill="#c96f3b"/>
+            <g stroke="#14201d" stroke-width="5"><path d="M82 160h66M82 195h66M202 160h66M202 195h66"/></g>
+            <rect x="300" y="180" width="70" height="50" fill="#14201d"/><rect x="30" y="230" width="340" height="8" fill="#e9dfcd"/>
+          </svg>
+          <div class="project-body">
+            <h3>Maker’s Studio</h3>
+            <p>Arched shelving and a long shared bench turn a narrow unit into a workshop that hosts classes on weekends.</p>
+            <ul class="project-meta"><li>Workplace</li><li>Fit-out</li><li>ACF gallery</li></ul>
+          </div>
+        </article>
+        <article class="project">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Illustration of a hillside retreat">
+            <rect width="400" height="260" fill="#e9dfcd"/>
+            <path d="M0 260 150 120l90 70 160-60v130z" fill="#7d8b74"/>
+            <rect x="150" y="118" width="110" height="72" fill="#14201d"/>
+            <path d="M140 118l65-34 65 34z" fill="#c96f3b"/>
+            <rect x="168" y="140" width="30" height="50" fill="#e8a06a"/><rect x="210" y="140" width="34" height="30" fill="#f4efe7"/>
+            <circle cx="64" cy="56" r="26" fill="#c96f3b"/>
+          </svg>
+          <div class="project-body">
+            <h3>Hillside Retreat</h3>
+            <p>A compact retreat stepped into the slope, with one wide window framing the valley like a slow painting.</p>
+            <ul class="project-meta"><li>Residential</li><li>Renovation</li><li>ACF gallery</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <p class="eyebrow">How the Conversion Works</p>
+      <h2>From Figma frame to WordPress, step by step</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <h3>Design audit</h3>
+          <p>Frames, styles, and components are checked first: named colors, text styles, auto-layout, and assets exported at the right sizes.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>Structure in the builder</h3>
+          <p>Sections are rebuilt in Elementor Pro or Breakdance with global colors and fonts, so one change updates the whole site.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>Editable with ACF</h3>
+          <p>Headlines, services, projects, and FAQs become ACF fields and custom post types — the client edits content, never layout.</p>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <h3>Responsive &amp; QA</h3>
+          <p>Tablet and mobile frames are matched breakpoint by breakpoint, then checked for accessibility, speed, and browser quirks.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section class="section section-dark" id="checklist">
+    <div class="wrap">
+      <p class="eyebrow eyebrow-light">Quality Gate</p>
+      <h2>The conversion checklist</h2>
+      <p class="section-lede lede-light">This is the checklist run before any Figma-to-WordPress build is handed over. Tick items off to see the handover progress — on a real project, every box is verified, not assumed.</p>
+      <div class="checklist-layout">
+        <ul class="checklist" id="checklist-list">
+          <li><label><input type="checkbox" class="check-item"> <span><strong>Pixel-perfect spacing</strong> — margins, gaps, and alignment measured against the Figma frame, not eyeballed.</span></label></li>
+          <li><label><input type="checkbox" class="check-item"> <span><strong>Elementor / Breakdance-ready structure</strong> — clean sections, global styles, no absolute-position hacks.</span></label></li>
+          <li><label><input type="checkbox" class="check-item"> <span><strong>ACF editable fields</strong> — every headline, card, and FAQ editable from the WordPress dashboard.</span></label></li>
+          <li><label><input type="checkbox" class="check-item"> <span><strong>Responsive at every breakpoint</strong> — desktop, tablet, and mobile frames matched; nothing overflows or overlaps.</span></label></li>
+          <li><label><input type="checkbox" class="check-item"> <span><strong>Accessibility pass</strong> — semantic headings, focus states, alt text, contrast, keyboard-friendly menus and accordions.</span></label></li>
+          <li><label><input type="checkbox" class="check-item"> <span><strong>Performance pass</strong> — compressed images, no render-blocking extras, PageSpeed checked before handover.</span></label></li>
+        </ul>
+        <div class="progress-card">
+          <p class="progress-label">Handover readiness</p>
+          <p class="progress-value" id="progress-value">0%</p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Checklist completion" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-note" id="progress-note">0 of 6 checks complete. A build ships at 6 of 6.</p>
+          <button type="button" class="btn btn-light" id="check-all">Mark all verified</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST (no testimonials) ============ -->
+  <section class="section" id="trust">
+    <div class="wrap">
+      <p class="eyebrow">What You Receive</p>
+      <h2>Built to be handed over, not held hostage</h2>
+      <p class="section-lede">No invented testimonials here — this is a demo, so instead of quotes, here is exactly what a conversion includes and what the site owner walks away with.</p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>An editable site</h3>
+          <p>Content lives in ACF fields and custom post types with plain-language labels, so updating a service or adding a project takes minutes.</p>
+        </article>
+        <article class="card">
+          <h3>A matched design</h3>
+          <p>The live pages are compared side by side with the Figma frames at desktop, tablet, and mobile widths before delivery.</p>
+        </article>
+        <article class="card">
+          <h3>A fast, accessible base</h3>
+          <p>Semantic markup, sensible heading order, visible focus states, and a performance pass are part of the build, not add-ons.</p>
+        </article>
+        <article class="card">
+          <h3>A clear handover</h3>
+          <p>Notes on where everything is edited, which global styles control what, and how to add new sections safely.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap faq-wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you send a Figma file</h2>
+      <div class="accordion" id="accordion">
+        <div class="acc-item">
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-1" id="acc-btn-1">What do you need from my Figma file?<span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-btn-1" hidden>
+            <p>Desktop and mobile frames for each page, named color and text styles if you have them, and exported images or icons. If the file is rough, that is fine — the design audit at the start sorts out what is missing before building begins.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-2" id="acc-btn-2">Elementor or Breakdance — which one?<span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-btn-2" hidden>
+            <p>Either. Elementor Pro suits teams who already know it and want the widest plugin ecosystem. Breakdance produces leaner markup and is a strong fit for performance-focused builds. The structure shown in this demo works in both.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-3" id="acc-btn-3">Will I be able to edit the site myself?<span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-btn-3" hidden>
+            <p>Yes. Headlines, services, projects, and FAQs are set up as ACF fields and custom post types, so everyday edits happen in simple dashboard forms — no page-builder skills required, and no way to break the layout by accident.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-4" id="acc-btn-4">What about PSD, XD, or HTML files instead?<span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="acc-4" role="region" aria-labelledby="acc-btn-4" hidden>
+            <p>The same process applies: audit the source, rebuild the structure in the builder, wire up ACF fields, then match responsive breakpoints and run the accessibility and performance checks.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-5" id="acc-btn-5">Is Northbeam Studio a real client?<span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="acc-5" role="region" aria-labelledby="acc-btn-5" hidden>
+            <p>No. Northbeam Studio is a fictional brand created for this demonstration. This page is a self-initiated demo build by Syed Ali Shah, made to show the Figma-to-WordPress conversion process honestly, without presenting invented client work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT CTA ============ -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow eyebrow-light">Start a Project</p>
+        <h2>Have a design that needs to become a website?</h2>
+        <p class="section-lede lede-light">Send the Figma, PSD, XD, or HTML file and get back a build that matches it — responsive, editable in WordPress, and checked against the checklist above.</p>
+        <ul class="contact-points">
+          <li>Figma, PSD, XD, or HTML to WordPress</li>
+          <li>Elementor Pro or Breakdance, with ACF fields</li>
+          <li>Responsive, accessible, performance-checked</li>
+        </ul>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <label for="cf-name">Your name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        <label for="cf-type">Design source</label>
+        <select id="cf-type" name="type">
+          <option>Figma</option>
+          <option>PSD</option>
+          <option>Adobe XD</option>
+          <option>HTML</option>
+          <option>Something else</option>
+        </select>
+        <label for="cf-msg">About the project</label>
+        <textarea id="cf-msg" name="message" rows="4" placeholder="Pages, timeline, anything already decided…"></textarea>
+        <button class="btn btn-primary" type="submit">Request a Conversion Quote</button>
+        <p class="form-note" id="form-note" role="status" aria-live="polite">Demo form — nothing is sent or stored.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Northbeam Studio</strong> is a fictional brand created for demonstration.</p>
+    <p>Self-initiated demo build by <strong>Syed Ali Shah</strong> — Figma to WordPress conversion showcase. Not client work; no real projects, clients, or results are represented on this page.</p>
+    <p class="footer-links"><a href="#compare">Design vs Build</a> · <a href="#checklist">Checklist</a> · <a href="#faq">FAQ</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

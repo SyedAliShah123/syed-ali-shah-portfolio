@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkillForge Academy — a self-initiated Tutor LMS demo build by Syed Ali Shah. Browse courses, enroll, and track learning progress." />
+  <title>SkillForge Academy — Tutor LMS Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SkillForge Academy home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" role="img" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#2b1650"/><path d="M9 21.5 16 8l7 13.5h-4.4L16 16.4l-2.6 5.1H9Z" fill="#c9b8ff"/><circle cx="16" cy="23.4" r="1.8" fill="#ffb454"/></svg>
+        </span>
+        <span class="brand-text">SkillForge<em>Academy</em></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#catalog">Courses</a>
+        <a href="#dashboard">My Learning</a>
+        <a href="#instructors">Instructors</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <span class="demo-pill">Demo build</span>
+        <a class="btn btn-primary btn-small" href="#catalog">Browse courses</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Practical web &amp; CMS skills</p>
+          <h1>Learn to build websites clients actually pay for.</h1>
+          <p class="hero-lede">Short, project-based courses on WordPress, WooCommerce, Shopify, and online course platforms — with clear curricula, hands-on lessons, and progress you can see.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#catalog">Explore the catalog</a>
+            <a class="btn btn-ghost" href="#dashboard">Go to My Learning</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Project-based lessons</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Learn at your own pace</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Progress tracking built in</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock-window">
+            <div class="mock-bar"><span></span><span></span><span></span><em>skillforge.academy/learn</em></div>
+            <div class="mock-body">
+              <div class="mock-side">
+                <div class="mock-avatar">S</div>
+                <div class="mock-line w70"></div>
+                <div class="mock-line w50"></div>
+                <div class="mock-nav active">My courses</div>
+                <div class="mock-nav">Certificates</div>
+                <div class="mock-nav">Community</div>
+              </div>
+              <div class="mock-main">
+                <p class="mock-title">Continue learning</p>
+                <div class="mock-course">
+                  <div class="mock-thumb thumb-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 8.5v7l6-3.5-6-3.5Z" fill="#fff"/></svg></div>
+                  <div class="mock-course-info">
+                    <strong>WordPress Website Launchpad</strong>
+                    <span>Module 2 · Building pages that convert</span>
+                    <div class="mock-progress"><i style="width:42%"></i></div>
+                  </div>
+                  <span class="mock-pct">42%</span>
+                </div>
+                <ul class="mock-lessons">
+                  <li class="done"><span class="mock-check">✓</span> Setting up your WordPress workspace</li>
+                  <li class="done"><span class="mock-check">✓</span> Choosing a theme and page builder</li>
+                  <li class="current"><span class="mock-dot"></span> Header, footer &amp; navigation that works</li>
+                  <li><span class="mock-dot empty"></span> Homepage sections, step by step</li>
+                </ul>
+                <div class="mock-btn">Resume lesson</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-badge badge-a">Tutor LMS style dashboard</div>
+          <div class="hero-badge badge-b">6 demo courses</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Course catalog</p>
+            <h2 id="catalog-heading">Find your next skill</h2>
+            <p class="section-sub">Filter by category or level, or search for a topic. Open any course to preview its full curriculum before enrolling.</p>
+          </div>
+          <p class="results-count" id="resultsCount" role="status" aria-live="polite"></p>
+        </div>
+
+        <form class="filters" id="filters" role="search" aria-label="Filter courses">
+          <div class="field field-search">
+            <label for="searchInput">Search courses</label>
+            <input type="search" id="searchInput" name="search" placeholder="Try “WooCommerce” or “speed”…" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect" name="category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="levelSelect">Level</label>
+            <select id="levelSelect" name="level">
+              <option value="all">All levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-ghost btn-small filters-reset" id="resetFilters">Reset</button>
+        </form>
+
+        <div class="course-grid" id="courseGrid"></div>
+        <div class="empty-state" id="catalogEmpty" hidden>
+          <h3>No courses match that search</h3>
+          <p>Try a different keyword, or clear the filters to see the full catalog.</p>
+          <button type="button" class="btn btn-primary btn-small" id="emptyReset">Show all courses</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="section section-alt" id="dashboard" aria-labelledby="dashboard-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Student dashboard</p>
+            <h2 id="dashboard-heading">My Learning</h2>
+            <p class="section-sub">Your enrolled courses, lesson progress, and next step — saved in this browser so you can pick up where you left off.</p>
+          </div>
+          <div class="dashboard-summary" id="dashboardSummary" aria-live="polite"></div>
+        </div>
+        <div id="dashboardContent"></div>
+      </div>
+    </section>
+
+    <!-- Instructors / benefits -->
+    <section class="section" id="instructors" aria-labelledby="instructors-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Why SkillForge</p>
+            <h2 id="instructors-heading">Built for working builders</h2>
+            <p class="section-sub">Every course is structured the way a real client project runs: plan, build, check quality, launch.</p>
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-icon icon-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v13.5H5.5A1.5 1.5 0 0 0 4 19V5.5Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 19a1.5 1.5 0 0 1 1.5-1.5H20V20H5.5A1.5 1.5 0 0 1 4 19Z" fill="currentColor"/></svg></span>
+            <h3>Curriculum you can preview</h3>
+            <p>Modules, lessons, duration, and level are visible before you enroll — no guessing what is inside.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon icon-coral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Progress that sticks</h3>
+            <p>Mark lessons complete and watch your course progress update instantly, right in your dashboard.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 21h8M12 18v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+            <h3>Real project workflows</h3>
+            <p>Lessons follow the same tools used on live sites: WordPress, Elementor Pro, ACF, WooCommerce, and Shopify.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon icon-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+            <h3>Short, focused lessons</h3>
+            <p>Each lesson solves one problem in minutes, so a busy evening still moves your project forward.</p>
+          </article>
+        </div>
+
+        <div class="instructor-strip">
+          <div class="instructor-copy">
+            <h3>Learn from practitioners, not theorists</h3>
+            <p>SkillForge instructors build client websites every week. Courses are recorded from real workflows — including the mistakes, fixes, and quality checks that polished tutorials usually skip. <span class="demo-note">(Instructor profiles below are illustrative demo content.)</span></p>
+            <a class="btn btn-primary btn-small" href="#catalog">Start with a course</a>
+          </div>
+          <ul class="instructor-list">
+            <li>
+              <span class="avatar avatar-purple" aria-hidden="true">MC</span>
+              <div><strong>Maya Chen</strong><span>WordPress &amp; Elementor instructor</span></div>
+            </li>
+            <li>
+              <span class="avatar avatar-coral" aria-hidden="true">DO</span>
+              <div><strong>David Osei</strong><span>WooCommerce &amp; Shopify instructor</span></div>
+            </li>
+            <li>
+              <span class="avatar avatar-teal" aria-hidden="true">SR</span>
+              <div><strong>Sara Rahman</strong><span>Performance &amp; accessibility instructor</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Questions</p>
+            <h2 id="faq-heading">Frequently asked questions</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is this a real academy I can buy courses from?</summary>
+            <p>No. SkillForge Academy is a fictional brand created for a portfolio demo. It simulates how a Tutor LMS course platform behaves — catalog, enrollment, and a student dashboard — without real payments or accounts.</p>
+          </details>
+          <details>
+            <summary>How does enrollment work in this demo?</summary>
+            <p>Click “Enroll” on any course and it is added to your My Learning dashboard immediately. Your enrollments and completed lessons are stored in your browser’s local storage, so they are still there when you return on the same device.</p>
+          </details>
+          <details>
+            <summary>What would the production version be built with?</summary>
+            <p>WordPress with Tutor LMS Pro for courses and the student dashboard, Elementor Pro for page design, ACF for structured course data, and WooCommerce for selling courses with real checkout.</p>
+          </details>
+          <details>
+            <summary>Can I reset my demo progress?</summary>
+            <p>Yes. Use the “Reset demo data” button in the My Learning section to clear enrollments and lesson progress and start again.</p>
+          </details>
+          <details>
+            <summary>Do I need experience before starting?</summary>
+            <p>Beginner courses assume no prior CMS experience. Intermediate and advanced courses build on those foundations, and each course page lists its level and curriculum so you can judge the fit before enrolling.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">SkillForge Academy</p>
+        <p class="footer-note">Self-initiated demo build by <strong>Syed Ali Shah</strong> — not client work. SkillForge Academy, its courses, and its instructors are fictional and shown for demonstration only.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#catalog">Courses</a>
+        <a href="#dashboard">My Learning</a>
+        <a href="#instructors">Instructors</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Course detail modal -->
+  <dialog class="course-modal" id="courseModal" aria-labelledby="modalTitle">
+    <div class="modal-inner" id="modalContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
