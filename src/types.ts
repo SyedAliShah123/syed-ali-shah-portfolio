@@ -3,8 +3,7 @@ export type PlatformCategory =
   | 'wordpress'
   | 'woocommerce'
   | 'lms'
-  | 'shopify'
-  | 'portfolio';
+  | 'shopify';
 
 export interface Project {
   id: string;

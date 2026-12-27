@@ -14,7 +14,6 @@ const CATEGORIES: { id: PlatformCategory; label: string }[] = [
   { id: 'woocommerce', label: 'WOOCOMMERCE' },
   { id: 'lms', label: 'TUTOR LMS' },
   { id: 'shopify', label: 'SHOPIFY' },
-  { id: 'portfolio', label: 'PORTFOLIO' },
 ];
 
 export const ProjectsSection: React.FC = () => {

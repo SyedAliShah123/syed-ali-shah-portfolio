@@ -146,28 +146,6 @@ export const projectsData: Project[] = [
     mockupType: 'dual',
     demoUrl: '/demos/shopify-custom-sections/',
   },
-  {
-    id: 'personal-portfolio',
-    category: 'portfolio',
-    platform: 'React + Vite',
-    title: 'Personal Portfolio Website',
-    buildType: 'Self-Initiated Demo Build',
-    focusArea: 'Design, Build & Continuous Deployment',
-    description:
-      'This site itself: designed and built with React, Vite, and Tailwind CSS, versioned on GitHub, and auto-deployed to Netlify on every merge. Includes dark/light themes, structured data, and the four live demo builds above.',
-    deliverables: [
-      'React 19 + Vite + Tailwind CSS front end with dark/light themes',
-      'GitHub-to-Netlify continuous deployment pipeline',
-      'SEO metadata, structured data, sitemap, and llms.txt',
-      'Accessible navigation, focus states, and reduced-motion support',
-    ],
-    features: ['React', 'Vite', 'Tailwind CSS', 'Netlify', 'SEO'],
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Netlify'],
-    accentColor: '#0a0a0a',
-    image: '/assets/demos/portfolio-website.svg',
-    mockupType: 'desktop',
-    demoUrl: '/',
-  },
 ];
 
 export const servicesData: Service[] = [
