@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { label: 'PROJECTS', id: 'projects' },
   { label: 'SERVICES', id: 'services' },
   { label: 'FAQ', id: 'faq' },
+  { label: 'CASE STUDIES', id: 'case-studies', href: '/case-studies/' },
 ];
 
 const SECTIONS = ['hero', 'capabilities', 'about', 'projects', 'services', 'faq', 'contact'];
@@ -136,10 +137,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={item.href ?? `#${item.id}`}
                   onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo(item.id);
+                    if (!item.href) {
+                      e.preventDefault();
+                      scrollTo(item.id);
+                    }
                   }}
                   onMouseEnter={() => soundFX.playPop()}
                   className={`relative px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.15em] font-bold transition-colors duration-200 cursor-pointer ${
@@ -262,13 +265,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {NAV_ITEMS.map((item, idx) => (
                     <motion.a
                       key={item.id}
-                      href={`#${item.id}`}
+                      href={item.href ?? `#${item.id}`}
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.04 * idx, duration: 0.2 }}
                       onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo(item.id);
+                        if (!item.href) {
+                          e.preventDefault();
+                          scrollTo(item.id);
+                        }
                       }}
                       className="block w-full text-left font-syne text-base sm:text-lg font-bold uppercase tracking-wider text-neutral-900 dark:text-white hover:text-black/60 dark:hover:text-[#E0FF00] active:translate-x-1.5 transition-all cursor-pointer"
                     >
