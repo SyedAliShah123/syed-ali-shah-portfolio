@@ -44,7 +44,7 @@
     ".mascot-inner.playing img{opacity:0}" +
     ".tip{position:fixed;" + side + ":142px;bottom:92px;z-index:2147483000;background:#fff;color:#241033;padding:9px 13px;border-radius:16px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 20px rgba(36,16,51,.2);opacity:0;transform:translateY(6px);transition:.35s;pointer-events:none;white-space:nowrap}" +
     ".tip.show{opacity:1;transform:none}" +
-    ".panel{position:fixed;" + side + ":20px;bottom:116px;z-index:2147483000;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 150px));display:none;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28);font-family:system-ui,sans-serif}" +
+    ".panel{position:fixed;" + side + ":20px;bottom:116px;z-index:2147483000;width:min(360px,calc(100vw - 32px));height:min(500px,calc(100vh - 196px));display:none;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28);font-family:system-ui,sans-serif}" +
     ".panel.open{display:flex}" +
     ".head{background:" + accent + ";color:#fff;padding:14px 16px;font-weight:700;font-size:16px}" +
     ".log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F7F3FB}" +
@@ -142,7 +142,11 @@
 
   function setState(name, loop) {
     if (!canAnimate) return;
-    if (name === currentState || name === pendingState) return;
+    if (name === pendingState) return;
+    if (name === currentState) {
+      if (pendingState) { pendingState = ""; stateToken++; }
+      return;
+    }
     pendingState = name;
     var token = ++stateToken;
     loadState(name).then(function (src) {
@@ -214,14 +218,24 @@
   if (mascot) {
     setTimeout(function(){ if (!panel.classList.contains("open")) tip.classList.add("show"); }, 1200);
     setTimeout(function(){ tip.classList.remove("show"); }, 5600);
+    var lastWake = 0;
+    var hovering = false;
+    window.__aliMascotWake = function () {
+      var now = Date.now();
+      if (now - lastWake < 60000) return false;
+      lastWake = now;
+      return true;
+    };
     var wake = function () {
+      hovering = true;
       tip.classList.add("show");
-      if (!panel.classList.contains("open") && currentState === "idle") setState("waking", false);
+      if (!panel.classList.contains("open") && currentState === "idle" && window.__aliMascotWake()) setState("waking", false);
     };
     bubble.addEventListener("mouseenter", wake);
     bubble.addEventListener("focus", wake);
-    bubble.addEventListener("mouseleave", function(){ tip.classList.remove("show"); });
-    bubble.addEventListener("blur", function(){ tip.classList.remove("show"); });
+    bubble.addEventListener("mouseleave", function(){ hovering = false; tip.classList.remove("show"); });
+    bubble.addEventListener("blur", function(){ hovering = false; tip.classList.remove("show"); });
+    window.__aliMascotHovering = function () { return hovering; };
 
     if (window.matchMedia && window.matchMedia("(pointer: fine)").matches && !reducedMotion) {
       var tiltQueued = false;
@@ -266,11 +280,12 @@
     if (open) {
       loadState("working");
       loadState("celebrate");
-      if (currentState !== "working") setState("waking", false);
+      if (currentState === "idle" && window.__aliMascotWake && window.__aliMascotWake()) setState("waking", false);
       if (!greeted) { addMsg("assistant", welcome); renderChips(); greeted = true; }
       input.focus();
-    } else if (currentState !== "working") {
-      setState("idle", true);
+    } else {
+      if (currentState !== "working") setState("idle", true);
+      if (window.__aliMascotHovering && window.__aliMascotHovering()) tip.classList.add("show");
     }
   });
 
