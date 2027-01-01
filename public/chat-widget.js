@@ -52,7 +52,9 @@
 
   var bubble = root.querySelector(".bubble");
   var tip = root.querySelector(".tip");
-  if (mascot) { setTimeout(function(){tip.classList.add("show");},1200); setTimeout(function(){tip.classList.remove("show");},5600); bubble.addEventListener("mouseenter",function(){tip.classList.add("show");}); bubble.addEventListener("mouseleave",function(){tip.classList.remove("show");}); }
+  if (mascot) { setTimeout(function(){tip.classList.add("show");},1200); setTimeout(function(){tip.classList.remove("show");},5600); bubble.addEventListener("mouseenter",function(){tip.classList.add("show");}); bubble.addEventListener("mouseleave",function(){tip.classList.remove("show");});
+    document.addEventListener("mousemove",function(e){var x=(e.clientX/window.innerWidth-.5)*10,y=(e.clientY/window.innerHeight-.5)*6;bubble.style.transform="translate("+x+"px,"+y+"px) rotate("+x*.6+"deg)";});
+    setInterval(function(){bubble.style.scale="1 .94";setTimeout(function(){bubble.style.scale="1 1";},140);},4200); }
   var panel = root.querySelector(".panel");
   var log = root.querySelector(".log");
   var form = root.querySelector("form");
