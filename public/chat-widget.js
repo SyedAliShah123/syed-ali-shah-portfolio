@@ -22,10 +22,10 @@
     "<style>" +
     ":host{all:initial}" +
     ".bubble{position:fixed;right:20px;bottom:20px;z-index:2147483000;width:56px;height:56px;border-radius:50%;border:0;background:" + accent + ";color:#fff;font-size:24px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}" +
-    ".bubble.mascot{width:92px;height:92px;border-radius:0;background:transparent;box-shadow:none;padding:0;animation:bob 2.8s ease-in-out infinite}" +
-    ".bubble.mascot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(86,15,154,.35))}" +
+    ".bubble.mascot{width:104px;height:104px;bottom:28px;right:24px;border-radius:0;background:transparent;box-shadow:none;padding:0;transition:transform .25s ease-out}" +
+    ".bubble.mascot img{width:100%;height:100%;object-fit:contain;animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(86,15,154,.35))}" +
     "@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}" +
-    ".tip{position:fixed;right:118px;bottom:72px;z-index:2147483000;background:#fff;color:#241033;padding:9px 13px;border-radius:16px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 20px rgba(36,16,51,.2);opacity:0;transform:translateY(6px);transition:.35s;pointer-events:none;white-space:nowrap}" +
+    ".tip{position:fixed;right:136px;bottom:86px;z-index:2147483000;background:#fff;color:#241033;padding:9px 13px;border-radius:16px;font:600 13px system-ui,sans-serif;box-shadow:0 8px 20px rgba(36,16,51,.2);opacity:0;transform:translateY(6px);transition:.35s;pointer-events:none;white-space:nowrap}" +
     ".tip.show{opacity:1;transform:none}" +
     ".panel{position:fixed;right:20px;bottom:88px;z-index:2147483000;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28);font-family:system-ui,sans-serif}" +
     ".panel.open{display:flex}" +
@@ -54,7 +54,7 @@
   var tip = root.querySelector(".tip");
   if (mascot) { setTimeout(function(){tip.classList.add("show");},1200); setTimeout(function(){tip.classList.remove("show");},5600); bubble.addEventListener("mouseenter",function(){tip.classList.add("show");}); bubble.addEventListener("mouseleave",function(){tip.classList.remove("show");});
     document.addEventListener("mousemove",function(e){var x=(e.clientX/window.innerWidth-.5)*10,y=(e.clientY/window.innerHeight-.5)*6;bubble.style.transform="translate("+x+"px,"+y+"px) rotate("+x*.6+"deg)";});
-    setInterval(function(){bubble.style.scale="1 .94";setTimeout(function(){bubble.style.scale="1 1";},140);},4200); }
+    setInterval(function(){bubble.style.scale="1.06 .88";setTimeout(function(){bubble.style.scale="1 1";},140);},4200); }
   var panel = root.querySelector(".panel");
   var log = root.querySelector(".log");
   var form = root.querySelector("form");
